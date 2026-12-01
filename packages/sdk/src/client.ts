@@ -239,7 +239,7 @@ export type ThrowingLobeHubClient = {
             }
           : K extends 'generations'
             ? ThrowingResource<Generations> & Pick<GenerationsResource, 'wait'>
-            : ThrowingResource<LobeHubClient[K]>;
+          : ThrowingResource<LobeHubClient[K]>;
 };
 
 /**
