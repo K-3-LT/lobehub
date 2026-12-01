@@ -43,6 +43,8 @@ export interface StartOperationInput {
   acceptsFileWorks?: boolean;
   /** See {@link InternalExecAgentParams.acceptsMemberRuntimeEnd}. */
   acceptsMemberRuntimeEnd?: boolean;
+  additionalContexts?: InternalExecAgentParams['additionalContexts'];
+  apiKeyId?: string;
   approvalClaim: ApprovalClaimState;
   approvalSourceOperationId?: string;
   approvalSourceToolMessageIds: string[];
@@ -85,8 +87,10 @@ export interface StartOperationInput {
   queueRetryDelay?: string;
   /** See {@link InternalExecAgentParams.reservedOperationId}. */
   reservedOperation?: boolean;
+  runtimePrompt?: InternalExecAgentParams['runtimePrompt'];
   signal?: AbortSignal;
   stream?: boolean;
+  timeLimitMs?: InternalExecAgentParams['timeLimitMs'];
   topicStartOwnerOperationId?: string;
   updateAbortedAssistantMessage: (errorMessage: string) => Promise<void>;
   userAgent?: string;
@@ -128,6 +132,7 @@ export const startOperation = async (
     acceptsArtboardWorks,
     acceptsFileWorks,
     acceptsMemberRuntimeEnd,
+    apiKeyId,
     approvalClaim,
     approvalSourceOperationId,
     approvalSourceToolMessageIds,
@@ -139,14 +144,17 @@ export const startOperation = async (
     disabledPluginIds,
     discordContext,
     enableExpertise,
+    additionalContexts,
     evalContext,
     evalRuntime,
+    runtimePrompt,
     hooks,
     init,
     initialLlmCalls,
     initialStepCount,
     maxSteps,
     operationId,
+    timeLimitMs,
     operationTaskId,
     parentOperationId,
     providedApprovalResolutionRequestId,
@@ -308,6 +316,7 @@ export const startOperation = async (
         // state.metadata (via the `...appContext` spread in createOperation) so
         // downstream LLM-call metadata can carry them for auditing and spend
         // attribution.
+        apiKeyId,
         clientIp,
         userAgent,
         // When scope === 'agent_builder', agentId stays as the builder builtin so
@@ -360,8 +369,10 @@ export const startOperation = async (
       botPlatformContext,
       deviceAccessPolicy: { canUseDevice, reason: deviceAccessReason },
       discordContext,
+      additionalContexts,
       evalContext,
       evalRuntime,
+      runtimePrompt,
       enableExpertise,
       initialLlmCalls,
       initialStepCount,
@@ -382,6 +393,7 @@ export const startOperation = async (
           }
         : {}),
       maxSteps,
+      timeLimitMs,
       modelRuntimeConfig: { ...modelCapabilities, model, provider },
       hooks,
       operationId,
