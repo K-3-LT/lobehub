@@ -11,6 +11,7 @@
     "./claudeCodePermission/shared": "./src/adapters/claudeCode/permission/shared.ts",
     "./errors": "./src/errors/index.ts",
     "./heteroExecProcess": "./src/spawn/heteroExecProcess.ts",
+    "./mcpStartup": "./src/adapters/claudeCode/mcpStartupWait.ts",
     "./codexAppServerArgs": "./src/adapters/codex/appServer/args.ts",
     "./codexAppServerParams": "./src/adapters/codex/appServer/params.ts",
     "./codexPlanMode": "./src/adapters/codex/planMode.ts",
