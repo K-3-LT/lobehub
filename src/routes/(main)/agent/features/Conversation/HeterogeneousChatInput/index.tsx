@@ -16,6 +16,7 @@ import HeteroModel from '@/features/ChatInput/ControlBar/HeteroModel';
 import { stagedProjectDirectoryIdSelector } from '@/features/ChatInput/ControlBar/useProjectTopicDirectory';
 import { ChatInput } from '@/features/Conversation';
 import { contextSelectors, useConversationStore } from '@/features/Conversation/store';
+import { useHeteroPrewarm } from '@/features/HeterogeneousAgent/hooks/useHeteroPrewarm';
 import { useProviderBindingValidation } from '@/features/HeterogeneousAgent/hooks/useProviderBinding';
 import { useWorkspaceAwareNavigate } from '@/features/Workspace/useWorkspaceAwareNavigate';
 import {
@@ -218,6 +219,15 @@ const HeterogeneousChatInput = memo(() => {
   const { status, refresh } = useRemoteAgentDeviceGuard({
     agentId,
     enabled: isDeviceExecution,
+    topicId: scopeTopicId,
+  });
+
+  // A thread resumes its own session, which the device cannot prewarm.
+  const isThread = useConversationStore(contextSelectors.isThread);
+  useHeteroPrewarm({
+    agentId,
+    deviceId: agencyConfig?.boundDeviceId,
+    enabled: providerType === 'claude-code' && isDeviceExecution && status === 'ok' && !isThread,
     topicId: scopeTopicId,
   });
 
